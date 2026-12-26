@@ -18,16 +18,16 @@ net = Net().to(device)
 transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
 
 trainset = torchvision.datasets.CIFAR10(root='./data', train=True, download=True, transform=transform)
-trainloader = data.DataLoader(trainset, batch_size=64, shuffle=True, num_workers=2)
+trainloader = data.DataLoader(trainset, batch_size=128, shuffle=True, num_workers=2)
 
 testset = torchvision.datasets.CIFAR10(root='./data', train=False, download=True, transform=transform)
-testloader = data.DataLoader(testset, batch_size=64, shuffle=False, num_workers=2)
+testloader = data.DataLoader(testset, batch_size=128, shuffle=False, num_workers=2)
 
 classes = ('plane', 'car', 'bird', 'cat', 'deer', 'dog', 'frog', 'horse', 'ship', 'truck')
 
 # Defining Loss Function and Optimizer
 criterion = nn.CrossEntropyLoss()
-optimizer = optim.optim.AdamW(net.parameters(), lr=0.001, weight_decay=1e-4)
+optimizer = optim.AdamW(net.parameters(), lr=0.001, weight_decay=1e-4)
 
 # Training!
 for epoch in tqdm.tqdm(range(2)):
