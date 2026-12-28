@@ -7,6 +7,8 @@ import torch.nn as nn
 import tqdm
 from imageclassification.model import Net
 from imageclassification.cutout import Cutout
+from imageclassification.train_epoch import train_one_epoch
+from imageclassification.evaluate import evaluate_net
 
 
 # HYPERPARAMETERS
@@ -42,47 +44,15 @@ def main():
 
     # Training!
     for epoch in tqdm.tqdm(range(EPOCHS)):
-        net.train()
-
-        running_loss = 0.0
-
-        for i, (inputs, labels) in enumerate(trainloader):
-            inputs, labels = inputs.to(device), labels.to(device)
-
-            optimizer.zero_grad()
-
-            outputs = net(inputs)
-            loss = criterion(outputs, labels)
-            loss.backward()
-            optimizer.step()
-
-            running_loss += loss.item()
-
-            if i % 100 == 99:
-                print('[%d, %5d] loss: %.3f' % (epoch + 1, i + 1, running_loss / 100))
-                running_loss = 0.0
-
-        scheduler.step()
+        train_one_epoch(net, optimizer, criterion, scheduler, trainloader, device)
 
     print('Finished Training')
 
     # Calculate precision
-    correct = 0
-    total = 0
-    with torch.no_grad():
-        net.eval()
+    evaluate_net(net, testloader, device)
 
-        for images, labels in testloader:
-            images, labels = images.to(device), labels.to(device)
-
-            outputs = net(images)
-            _, predicted = torch.max(outputs.data, 1)
-
-            total += labels.size(0)
-            correct += (predicted == labels).sum().item()
-
-    print('Accuracy of the network on the 10000 test images: %d %%' % (100 * correct / total))
-
+    # Save the model
+    torch.save(net.state_dict(), "models/cifar10_resnet.pt")
 
 if __name__ == "__main__":
     main()

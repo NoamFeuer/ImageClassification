@@ -46,9 +46,11 @@ class Net(nn.Module):
 
     def forward(self, x):
         x = self.stem(x)
+
         x = self.layer1(x)
         x = self.layer2(x)
         x = self.layer3(x)
+
         x = self.pool(x).flatten(1)
 
         return self.fc(x)
