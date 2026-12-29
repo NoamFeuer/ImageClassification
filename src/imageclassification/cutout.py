@@ -13,6 +13,6 @@ class Cutout:
         x1, x2 = max(0, x - self.length // 2), min(w, x + self.length // 2)
         y1, y2 = max(0, y - self.length // 2), min(h, y + self.length // 2)
 
-        img[:, y1:y2, x1:x2] = 0.0 # 0 = neutral gray after Normalize(0.5, 0.5)
+        img[:, y1:y2, x1:x2] = 0.0 # 0 = dataset mean after Normalize
 
         return img

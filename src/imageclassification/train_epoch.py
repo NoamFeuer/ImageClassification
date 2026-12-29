@@ -1,11 +1,9 @@
-import torch
-
 def train_one_epoch(net, optimizer, criterion, scheduler, trainloader, device):
     net.train()
 
-    running_loss = 0.0
+    total_loss = 0.0
 
-    for i, (inputs, labels) in enumerate(trainloader):
+    for inputs, labels in trainloader:
         inputs, labels = inputs.to(device), labels.to(device)
 
         optimizer.zero_grad()
@@ -15,6 +13,8 @@ def train_one_epoch(net, optimizer, criterion, scheduler, trainloader, device):
         loss.backward()
         optimizer.step()
 
-        running_loss += loss.item()
+        total_loss += loss.item()
 
     scheduler.step()
+
+    return total_loss / len(trainloader)
