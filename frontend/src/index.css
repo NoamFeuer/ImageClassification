@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+  --bg: #060a10;
+  --panel: #0f151f;
+  --panel-soft: #131b28;
+  --border: rgba(148, 163, 184, 0.16);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --blue: #58c4dd;
+  --teal: #5cd0b3;
+  --yellow: #f4d345;
+  --orange: #ff862f;
+  --red: #fc6255;
+
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(88, 196, 221, 0.14), transparent 60%),
+    var(--bg);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(88, 196, 221, 0.3);
+}

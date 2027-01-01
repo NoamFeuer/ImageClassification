@@ -38,7 +38,6 @@ def parse_args():
 
     return parser.parse_args()
 
-
 def main():
     args = parse_args()
 
@@ -125,7 +124,6 @@ def main():
 
     # Save the model
     torch.save(net.state_dict(), args.output_dir / "cifar10_resnet.pt")
-
 
 if __name__ == "__main__":
     main()

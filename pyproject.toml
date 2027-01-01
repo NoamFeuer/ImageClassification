@@ -1,17 +1,21 @@
 [project]
 name = "imageclassification"
 version = "0.1.0"
-description = "Add your description here"
+description = "An AI Image Classifier"
 readme = "README.md"
 authors = [
     { name = "Noam Feuer", email = "pleasant.fir3@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.170.2",
     "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "python-multipart>=0.0.37",
     "torch",
     "torchvision>=0.26.0",
     "tqdm>=4.70.2",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [project.scripts]
@@ -32,5 +36,7 @@ explicit = true
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
+    "manim>=0.22.1",
     "pytest>=9.2.0",
 ]

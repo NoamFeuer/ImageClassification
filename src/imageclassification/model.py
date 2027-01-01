@@ -22,7 +22,6 @@ class BasicBlock(nn.Module):
 
         return self.relu(out)
 
-
 class Net(nn.Module):
     def __init__(self, num_classes=10):
         super().__init__()
